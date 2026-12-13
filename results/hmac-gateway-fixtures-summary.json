@@ -1,0 +1,71 @@
+{
+  "input": "synthetic datagrams injected at the socket API in the VM",
+  "network_traffic": false,
+  "passed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "case": "valid_sensor_a",
+      "expected_reason": null,
+      "logged_reason": null,
+      "logged_decision": "accepted",
+      "passed": true
+    },
+    {
+      "case": "valid_sensor_b",
+      "expected_reason": null,
+      "logged_reason": null,
+      "logged_decision": "accepted",
+      "passed": true
+    },
+    {
+      "case": "changed_reading",
+      "expected_reason": "bad_hmac",
+      "logged_reason": "bad_hmac",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "wrong_key",
+      "expected_reason": "bad_hmac",
+      "logged_reason": "bad_hmac",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "missing_tag",
+      "expected_reason": "missing_tag",
+      "logged_reason": "missing_tag",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "repeated_message",
+      "expected_reason": "old_or_repeated_sequence",
+      "logged_reason": "old_or_repeated_sequence",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "stale_timestamp",
+      "expected_reason": "stale_timestamp",
+      "logged_reason": "stale_timestamp",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "reset_sequence_to_one",
+      "expected_reason": "old_or_repeated_sequence",
+      "logged_reason": "old_or_repeated_sequence",
+      "logged_decision": "rejected",
+      "passed": true
+    },
+    {
+      "case": "valid_sequence_continues",
+      "expected_reason": null,
+      "logged_reason": null,
+      "logged_decision": "accepted",
+      "passed": true
+    }
+  ]
+}
