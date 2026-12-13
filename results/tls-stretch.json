@@ -1,0 +1,36 @@
+{
+  "protocol": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "certificate_verified": true,
+  "verified_ip": "10.0.0.2",
+  "application_payload_bytes": 67,
+  "tls_record_bytes": [
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89
+  ],
+  "handshake_client_to_server_bytes": 305,
+  "handshake_server_to_client_bytes": 1352,
+  "handshake_total_bytes": 1657,
+  "hmac_udp_payload_medians_bytes": [
+    141
+  ],
+  "limits": "MemoryBIO record-layer test. Excludes TCP/IP and Wi-Fi headers, live network latency and session resumption."
+}
