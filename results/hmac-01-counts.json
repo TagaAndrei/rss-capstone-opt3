@@ -1,0 +1,14 @@
+{
+  "total": 10,
+  "respinse": 0,
+  "acceptate_pe_senzor": [
+    {
+      "senzor": "sensor-A",
+      "acceptate": 5
+    },
+    {
+      "senzor": "sensor-B",
+      "acceptate": 5
+    }
+  ]
+}
