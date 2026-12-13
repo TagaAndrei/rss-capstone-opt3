@@ -1,0 +1,18 @@
+{
+  "total": 2,
+  "mesaje": [
+    {
+      "device": "sensor-A",
+      "seq": 6,
+      "decision": "accepted",
+      "reason": null
+    },
+    {
+      "device": "sensor-A",
+      "seq": 7,
+      "decision": "accepted",
+      "reason": null
+    }
+  ],
+  "continuare_confirmata": true
+}
