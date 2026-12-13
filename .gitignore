@@ -1,0 +1,9 @@
+/private/
+/evidence/
+__pycache__/
+*.py[cod]
+*.key
+*.pem
+*.sqlite*
+*.pcap*
+*.zip
