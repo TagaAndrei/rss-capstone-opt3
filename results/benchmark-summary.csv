@@ -1,0 +1,5 @@
+run,mode,accepted,captured_packets,median_udp_payload_bytes,median_validation_us,median_processing_us,median_latency_ms,p95_latency_ms
+01-plain,plain,40,40,68.0,22.105,22.4645,2.5,7
+02-hmac,hmac,40,40,141.0,55.2815,89.483,2.0,8
+03-hmac,hmac,40,40,141.0,51.0695,75.9975,3.0,13
+04-plain,plain,40,40,68.0,13.6435,13.9745,4.0,17
