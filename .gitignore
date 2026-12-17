@@ -1,5 +1,6 @@
 /private/
 /evidence/
+/.demo/
 __pycache__/
 *.py[cod]
 *.key
