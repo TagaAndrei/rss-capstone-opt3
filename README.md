@@ -50,24 +50,40 @@ sta3 python3 src/iot_sender_hmac.py --private-dir private --device sensor-B
 
 Wait for `HMAC GATEWAY READY` before sending. Each sensor sends five messages by default.
 
-**4. Terminal C — show what the gateway accepted and run the test vectors.**
+**4. Terminal C — show what the gateway accepted.**
 
 ```bash
 cd ~/rss-capstone
 tail -n 10 /tmp/rss-demo.jsonl | jq -c '{device,seq,decision}'
+```
+
+Show ten accepted messages from both sensors.
+
+**5. Terminal B, at `mininet-wifi>` — send one reading without a tag.**
+
+```text
+sta1 python3 /opt/sdwn-lab/scripts/iot_sender.py --device sensor-A --count 1
+```
+
+This is the original Lab 3 sender. Keep the authenticated gateway running.
+
+**6. Terminal C — show the live rejection and run the test vectors.**
+
+```bash
+tail -n 1 /tmp/rss-demo.jsonl | jq -c '{decision,reason}'
 python3 src/test_hmac_rejections.py
 ```
 
-Show ten accepted messages from both sensors and nine lines with `"passed": true`. The latter are local tests of the validation functions.
+The live gateway log should show `{"decision":"rejected","reason":"missing_tag"}`. The test script should then show nine lines with `"passed": true`.
 
-**5. Terminal B — run the sender twice as separate processes.**
+**7. Terminal B — run the sender twice as separate processes.**
 
 ```text
 sta1 python3 src/iot_sender_hmac.py --private-dir private --device sensor-A --count 1
 sta1 python3 src/iot_sender_hmac.py --private-dir private --device sensor-A --count 1
 ```
 
-**6. Terminal C — show the two consecutive sequences and the saved comparison.**
+**8. Terminal C — show the two consecutive sequences and the saved comparison.**
 
 ```bash
 tail -n 2 /tmp/rss-demo.jsonl | jq -c '{device,seq,decision}'
@@ -76,7 +92,7 @@ cut -d, -f1-8 evidence/benchmark-01/benchmark-summary.csv | column -s, -t
 
 Show two accepted readings from sensor A with consecutive sequence numbers. The starting number depends on the existing sensor state. Then show the saved 68-byte plain and 141-byte HMAC payload medians.
 
-**7. Terminal B — stop the demo gateway and exit Mininet.**
+**9. Terminal B — stop the demo gateway and exit Mininet.**
 
 ```text
 sta2 pkill -TERM -f '[i]ot_gateway_hmac.py.*--log /tmp/rss-demo.jsonl'
