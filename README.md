@@ -18,6 +18,29 @@ A distinct secret for each sensor authenticates the device ID, sequence number, 
 
 The rejection test substitutes synthetic datagrams at the gateway's socket API. The benchmark measures traffic in the simulated WLAN and uses an in-memory replay table. The TLS experiment measures record and handshake bytes in memory and excludes TCP/IP and Wi-Fi headers.
 
+## Video demo
+
+Use the configured Lab 3 Ubuntu VM with no previous POX or Mininet session running. Before recording, clone this repo once and open three terminal tabs. In each tab, run `cd ~/rss-demo`.
+
+```bash
+git clone https://github.com/TagaAndrei/rss-capstone-opt3.git ~/rss-demo
+```
+
+| Terminal | Commands in order | What to show |
+| --- | --- | --- |
+| A, Ubuntu shell | `bash demo pox` | POX starts. Leave this terminal running. |
+| B, Ubuntu shell | `bash demo net` | Mininet-WiFi opens. Enter the sudo password if prompted. |
+| B, Mininet prompt | `nodes`, then `sta2 bash demo gw` | The three stations and `HMAC GATEWAY READY`. |
+| B, Mininet prompt | `sta1 bash demo a`, then `sta3 bash demo b` | Both sensors send five signed readings. |
+| C, Ubuntu shell | `bash demo status` | Ten live acceptances, five per sensor. |
+| C, Ubuntu shell | `bash demo tests` | The gateway logs the expected decisions for all nine synthetic cases, including all five required rejection cases. |
+| B, Mininet prompt | `sta1 bash demo restart` | Two separate sender processes transmit sequences 6 and 7. |
+| C, Ubuntu shell | `bash demo status` | Sensor A now has seven accepted readings. Sensor B still has five. |
+| C, Ubuntu shell | `bash demo results` | Saved benchmark results, including the 68 and 141 byte UDP payload medians, and the saved TLS measurement. |
+| B, Mininet prompt | `sta2 bash demo stop`, then `exit` | The demo gateway and topology stop. Press Ctrl+C in terminal A to stop POX. |
+
+Run each command separately and keep the output visible in the recording. Every `bash demo net` invocation creates a separate demo run under `.demo/` in this clone, with fresh keys and sequence state. The original submission logs and keys remain in the original project directory.
+
 ## Reproduce in the course VM
 
 Use the course-supplied Lab 3 Scenario 4 topology and POX application. The original course materials and raw evidence are distributed separately with the submission.
