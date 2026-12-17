@@ -20,26 +20,70 @@ The rejection test substitutes synthetic datagrams at the gateway's socket API. 
 
 ## Video demo
 
-Use the configured Lab 3 Ubuntu VM with no previous POX or Mininet session running. Before recording, clone this repo once and open three terminal tabs. In each tab, run `cd ~/rss-demo`.
+Use the configured Lab 3 Ubuntu VM and the existing project at `~/rss-capstone`. Open three terminal tabs. Enter the commands below individually with their output visible.
+
+**1. Terminal A — start POX.**
 
 ```bash
-git clone https://github.com/TagaAndrei/rss-capstone-opt3.git ~/rss-demo
+cd /opt/pox
+python3 pox.py openflow.of_01 --address=127.0.0.1 --port=6633 sdwn_learning
 ```
 
-| Terminal | Commands in order | What to show |
-| --- | --- | --- |
-| A, Ubuntu shell | `bash demo pox` | POX starts. Leave this terminal running. |
-| B, Ubuntu shell | `bash demo net` | Mininet-WiFi opens. Enter the sudo password if prompted. |
-| B, Mininet prompt | `nodes`, then `sta2 bash demo gw` | The three stations and `HMAC GATEWAY READY`. |
-| B, Mininet prompt | `sta1 bash demo a`, then `sta3 bash demo b` | Both sensors send five signed readings. |
-| C, Ubuntu shell | `bash demo status` | Ten live acceptances, five per sensor. |
-| C, Ubuntu shell | `bash demo tests` | The gateway logs the expected decisions for all nine synthetic cases, including all five required rejection cases. |
-| B, Mininet prompt | `sta1 bash demo restart` | Two separate sender processes transmit sequences 6 and 7. |
-| C, Ubuntu shell | `bash demo status` | Sensor A now has seven accepted readings. Sensor B still has five. |
-| C, Ubuntu shell | `bash demo results` | Saved benchmark results, including the 68 and 141 byte UDP payload medians, and the saved TLS measurement. |
-| B, Mininet prompt | `sta2 bash demo stop`, then `exit` | The demo gateway and topology stop. Press Ctrl+C in terminal A to stop POX. |
+Leave this terminal running.
 
-Run each command separately and keep the output visible in the recording. Every `bash demo net` invocation creates a separate demo run under `.demo/` in this clone, with fresh keys and sequence state. The original submission logs and keys remain in the original project directory.
+**2. Terminal B — start Mininet-WiFi.**
+
+```bash
+cd ~/rss-capstone
+sudo env PYTHONPATH=/opt/mininet-wifi ~/mininet-wifi-venv/bin/python /opt/sdwn-lab/topology.py
+```
+
+**3. Terminal B, at `mininet-wifi>` — start the gateway and send readings.**
+
+```text
+nodes
+sta2 python3 -u src/iot_gateway_hmac.py --private-dir private --log /tmp/rss-demo.jsonl >/tmp/rss-demo.log 2>&1 &
+sta2 head -n 1 /tmp/rss-demo.log
+sta1 python3 src/iot_sender_hmac.py --private-dir private --device sensor-A
+sta3 python3 src/iot_sender_hmac.py --private-dir private --device sensor-B
+```
+
+Wait for `HMAC GATEWAY READY` before sending. Each sensor sends five messages by default.
+
+**4. Terminal C — show what the gateway accepted and run the test vectors.**
+
+```bash
+cd ~/rss-capstone
+tail -n 10 /tmp/rss-demo.jsonl | jq -c '{device,seq,decision}'
+python3 src/test_hmac_rejections.py
+```
+
+Show ten accepted messages from both sensors and nine lines with `"passed": true`. The latter are local tests of the validation functions.
+
+**5. Terminal B — run the sender twice as separate processes.**
+
+```text
+sta1 python3 src/iot_sender_hmac.py --private-dir private --device sensor-A --count 1
+sta1 python3 src/iot_sender_hmac.py --private-dir private --device sensor-A --count 1
+```
+
+**6. Terminal C — show the two consecutive sequences and the saved comparison.**
+
+```bash
+tail -n 2 /tmp/rss-demo.jsonl | jq -c '{device,seq,decision}'
+cut -d, -f1-8 evidence/benchmark-01/benchmark-summary.csv | column -s, -t
+```
+
+Show two accepted readings from sensor A with consecutive sequence numbers. The starting number depends on the existing sensor state. Then show the saved 68-byte plain and 141-byte HMAC payload medians.
+
+**7. Terminal B — stop the demo gateway and exit Mininet.**
+
+```text
+sta2 pkill -TERM -f '[i]ot_gateway_hmac.py.*--log /tmp/rss-demo.jsonl'
+exit
+```
+
+Press Ctrl+C in terminal A to stop POX.
 
 ## Reproduce in the course VM
 
